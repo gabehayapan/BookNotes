@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookNotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">BookNotes</div>
+    <nav id="tabs"></nav>
+    <div class="spacer"></div>
+    <button class="btn icon" id="searchBtn" aria-label="検索" title="検索 (⌘K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+    <button class="btn" id="newBtn">＋ 本</button>
+    <button class="btn icon" id="secretBtn" aria-label="鍵">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <div class="case" id="shelf"></div>
+  </main>
+
+  <!-- 本の作成・設定 -->
+  <dialog id="bookDlg">
+    <form method="dialog">
+      <input id="bTitle" class="line" type="text" placeholder="題名" maxlength="30">
+      <div class="swatches" id="bColors"></div>
+      <div class="fields">
+        <div class="seg" id="bDir">
+          <button type="button" data-v="tate">縦書き</button>
+          <button type="button" data-v="yoko">横書き</button>
+        </div>
+        <select id="bShelf"></select>
+      </div>
+      <div class="actions">
+        <span id="bExtra">
+          <button type="button" class="btn" id="bExport">書き出し</button>
+          <button type="button" class="btn danger" id="bDelete">削除</button>
+        </span>
+        <span class="spacer"></span>
+        <button class="btn" value="cancel">キャンセル</button>
+        <button class="btn solid" value="ok" id="bOk">作成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 本棚の作成・名前変更 -->
+  <dialog id="shelfDlg">
+    <form method="dialog">
+      <input id="sName" class="line" type="text" placeholder="本棚の名前" maxlength="12">
+      <div class="actions">
+        <button type="button" class="btn danger" id="sDelete">削除</button>
+        <span class="spacer"></span>
+        <button class="btn" value="cancel">キャンセル</button>
+        <button class="btn solid" value="ok">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 検索 -->
+  <dialog id="searchDlg" class="search">
+    <input id="qInput" class="line" type="text" placeholder="題名・本文を検索">
+    <ul id="qResults"></ul>
+  </dialog>
+
+  <!-- 鍵 -->
+  <dialog id="lockDlg">
+    <div class="pin" id="pin">
+      <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+    </div>
+  </dialog>
+
+  <!-- 本を開いた状態 -->
+  <div class="reader" id="reader" hidden>
+    <button class="btn back" id="rBack">← 本棚</button>
+    <div class="reader-body">
+      <div class="spread" id="spread"></div>
+      <aside class="panel" id="panel" hidden></aside>
+    </div>
+    <div class="toolbar">
+      <span class="nav">
+        <button class="btn icon" id="rPrev">‹</button>
+        <span id="rPage"></span>
+        <button class="btn icon" id="rNext">›</button>
+      </span>
+      <button class="btn" id="rPanel">目次</button>
+      <button class="btn" id="rToday">今日</button>
+      <button class="btn" id="rAdd">＋ 頁</button>
+      <button class="btn" id="rSettings">設定</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
